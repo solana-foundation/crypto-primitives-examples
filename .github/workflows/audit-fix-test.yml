@@ -1,0 +1,13 @@
+name: Audit Fix Test
+
+on:
+  push:
+    branches: [test/shared-audit-fix]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  audit-fix:
+    uses: solana-foundation/github-workflows/.github/workflows/audit-fix.yml@feat/audit-fix-workflow
