@@ -39,7 +39,7 @@ jobs:
       # remote Solana installer) has run, so deploy credentials are never present
       # in the environment while untrusted setup code executes.
       - name: Load deploy config from Doppler
-        uses: dopplerhq/secrets-fetch-action@451892f16195f9ac360e1a5bcbf0b5fd0e957534 # v2.0.0
+        uses: dopplerhq/secrets-fetch-action@b2b4eeeab4991d60546bcba16f46a189eda9e764 # v2.0.1
         with:
           auth-method: oidc
           doppler-identity-id: ${{ vars.DOPPLER_SERVICE_IDENTITY_ID }}
@@ -65,7 +65,7 @@ jobs:
 
       - id: prepare-squads-release
         name: Prepare Squads release buffers (devnet)
-        uses: solana-foundation/github-actions/prepare-squads-release@e6ed2eb93c55eca911dbc711fb08683b42926a28
+        uses: solana-foundation/github-actions/prepare-squads-release@8212a4f3538d5394739ed89d9f381f04da5692af
         with:
           program: ${{ env.PROGRAM }}
           program-id: ${{ env.PROGRAM_ID }}

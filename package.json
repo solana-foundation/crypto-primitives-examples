@@ -22,7 +22,7 @@
         "@solana/eslint-config-solana": "6.0.1",
         "@solana/kit": "^8.5.0",
         "@solana/prettier-config-solana": "^0.0.7",
-        "@types/node": "^25.9.9",
+        "@types/node": "^25.9.12",
         "codama": "^1.5.0",
         "eslint": "^9.39.2",
         "globals": "^16.5.0",
