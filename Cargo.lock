@@ -75,7 +75,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
 dependencies = [
  "cfg-if",
- "getrandom 0.3.4",
  "getrandom 0.4.4",
  "once_cell",
  "serde",
@@ -893,25 +892,25 @@ checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
 
 [[package]]
 name = "codama"
-version = "0.7.4"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f6b12c0b52a61261c057e4a786f30d535d49f545b32fb9757cdc4945b05dc907"
+checksum = "59f0f905a6f979f498fcb8c70faa0a06fcd4f802086aa9259dff8cf36060a741"
 dependencies = [
  "codama-errors",
- "codama-korok-plugins",
  "codama-korok-visitors",
  "codama-koroks",
  "codama-macros",
  "codama-nodes",
+ "codama-plugin-core",
  "codama-stores",
  "proc-macro2",
 ]
 
 [[package]]
 name = "codama-attributes"
-version = "0.7.4"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0530aae728a7c8993839930c7c923f51a32fd432ddc2fbaf127e7e85fd96c734"
+checksum = "c87822c3b7f4785d2ffeb73a2c63b43f3319e5c813bca742bc8f716ff2bce238"
 dependencies = [
  "codama-errors",
  "codama-nodes",
@@ -924,9 +923,9 @@ dependencies = [
 
 [[package]]
 name = "codama-errors"
-version = "0.7.4"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3b1ccf69a1f4e56f08250dd09d285990abe0e94467d14ab791d291511f6a0aee"
+checksum = "a9e8d0dc0593e04f0c271c35073b1fd01178c1b14eebdd745e42fd677a1e9ef4"
 dependencies = [
  "cargo_toml",
  "proc-macro2",
@@ -936,21 +935,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "codama-korok-plugins"
-version = "0.7.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2bb70eaf4a37dea5ddf75ca14afcd5f62543acf9d0f8e98f9a95cd40d546d3a6"
-dependencies = [
- "codama-errors",
- "codama-korok-visitors",
- "codama-koroks",
-]
-
-[[package]]
 name = "codama-korok-visitors"
-version = "0.7.4"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "81c5f5ba09d746e44d5a1d7381d62bf984b1e9a5dd6cfd931c667d33673fd26b"
+checksum = "3cd999b162f93e16c4acccf228c964cc02d093b07571b4095b4e2a30d97f673c"
 dependencies = [
  "cargo_toml",
  "codama-attributes",
@@ -964,9 +952,9 @@ dependencies = [
 
 [[package]]
 name = "codama-koroks"
-version = "0.7.4"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "de65e986ed08d93abf355ef62b31de9a6e4c78157590c375c6d39bd98640e548"
+checksum = "de423fe124dcf35ea82d8f122ce2dd56e86ef9e2338ad2a6482eed4cd13e4c77"
 dependencies = [
  "codama-attributes",
  "codama-errors",
@@ -980,9 +968,9 @@ dependencies = [
 
 [[package]]
 name = "codama-macros"
-version = "0.7.4"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "afdf314b062a4a0c73132d8ba18d98904335a102093417ea28c38fced5e864c0"
+checksum = "80c9110aeea2996f7d63cc20d57b0aa1908763818e8db760956c2605681827f5"
 dependencies = [
  "codama-attributes",
  "codama-errors",
@@ -995,9 +983,9 @@ dependencies = [
 
 [[package]]
 name = "codama-nodes"
-version = "0.7.4"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b7d682e171abf115c184ddc39a096bb743cdbcdd7f9940f6104a642a0f5afab1"
+checksum = "a99dd7fd70cd32c0142d4dee00006f1f9c4374c4031356e084710f7b9da6f0c2"
 dependencies = [
  "codama-errors",
  "codama-nodes-derive",
@@ -1008,9 +996,9 @@ dependencies = [
 
 [[package]]
 name = "codama-nodes-derive"
-version = "0.7.4"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d21379376d3e6ac5c04af64bfd817c8d48246e8040633370d633cdae047bea7e"
+checksum = "50b7942152e9d5e0ff90b7fc94c13f3df4239831e2f9387a7b08e47293bb82d3"
 dependencies = [
  "codama-errors",
  "codama-syn-helpers",
@@ -1021,10 +1009,23 @@ dependencies = [
 ]
 
 [[package]]
-name = "codama-stores"
-version = "0.7.4"
+name = "codama-plugin-core"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2b259fad9bbd557d05f7aea51c26cc5ab8e51b4c367976121c8de5db246c849"
+checksum = "299eff0b6da11a2483dda0fa05247501376a70e689b892fe6ff32978dd58193e"
+dependencies = [
+ "codama-attributes",
+ "codama-errors",
+ "codama-korok-visitors",
+ "codama-koroks",
+ "codama-nodes",
+]
+
+[[package]]
+name = "codama-stores"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5d9b8c5406c9c950f326bb1041e665032b71a71aa9938f1510e537db7954d5b5"
 dependencies = [
  "cargo_toml",
  "codama-errors",
@@ -1034,9 +1035,9 @@ dependencies = [
 
 [[package]]
 name = "codama-syn-helpers"
-version = "0.7.4"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f33123a6977e8eed56c9bc83439a62e556bdffff9c211e71e42e0a4e20fe5232"
+checksum = "f19e4ed3835f27d1e2fbb08af3ddf71a479d3187da6b85958b30d528d74368da"
 dependencies = [
  "codama-errors",
  "derive_more",
@@ -1691,7 +1692,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3329,7 +3330,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3683,7 +3684,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -7202,7 +7203,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

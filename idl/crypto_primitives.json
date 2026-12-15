@@ -1,9 +1,6 @@
 {
-  "additionalPrograms": [],
   "kind": "rootNode",
   "program": {
-    "accounts": [],
-    "definedTypes": [],
     "errors": [
       {
         "code": 0,
@@ -62,7 +59,6 @@
     ],
     "instructions": [
       {
-        "accounts": [],
         "arguments": [
           {
             "defaultValue": {
@@ -70,6 +66,10 @@
               "number": 0
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -90,7 +90,6 @@
         "name": "noop"
       },
       {
-        "accounts": [],
         "arguments": [
           {
             "defaultValue": {
@@ -98,6 +97,10 @@
               "number": 1
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -134,7 +137,6 @@
         "name": "altBn128G2Add"
       },
       {
-        "accounts": [],
         "arguments": [
           {
             "defaultValue": {
@@ -142,6 +144,10 @@
               "number": 2
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -178,7 +184,6 @@
         "name": "altBn128G2Mul"
       },
       {
-        "accounts": [],
         "arguments": [
           {
             "defaultValue": {
@@ -186,6 +191,10 @@
               "number": 3
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -222,7 +231,6 @@
         "name": "bls12381G1Add"
       },
       {
-        "accounts": [],
         "arguments": [
           {
             "defaultValue": {
@@ -230,6 +238,10 @@
               "number": 4
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -266,7 +278,6 @@
         "name": "bls12381G1Sub"
       },
       {
-        "accounts": [],
         "arguments": [
           {
             "defaultValue": {
@@ -274,6 +285,10 @@
               "number": 5
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -310,7 +325,6 @@
         "name": "bls12381G1Mul"
       },
       {
-        "accounts": [],
         "arguments": [
           {
             "defaultValue": {
@@ -318,6 +332,10 @@
               "number": 6
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -354,7 +372,6 @@
         "name": "bls12381G2Add"
       },
       {
-        "accounts": [],
         "arguments": [
           {
             "defaultValue": {
@@ -362,6 +379,10 @@
               "number": 7
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -398,7 +419,6 @@
         "name": "bls12381G2Sub"
       },
       {
-        "accounts": [],
         "arguments": [
           {
             "defaultValue": {
@@ -406,6 +426,10 @@
               "number": 8
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -442,7 +466,6 @@
         "name": "bls12381G2Mul"
       },
       {
-        "accounts": [],
         "arguments": [
           {
             "defaultValue": {
@@ -450,6 +473,10 @@
               "number": 9
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -524,6 +551,10 @@
               "number": 10
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -566,6 +597,10 @@
               "number": 11
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -617,6 +652,10 @@
               "number": 12
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -668,6 +707,10 @@
               "number": 13
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -719,6 +762,10 @@
               "number": 14
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -770,6 +817,10 @@
               "number": 15
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -806,7 +857,6 @@
         "name": "blsRegistryVerify"
       },
       {
-        "accounts": [],
         "arguments": [
           {
             "defaultValue": {
@@ -814,6 +864,10 @@
               "number": 16
             },
             "defaultValueStrategy": "omitted",
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
             "kind": "instructionArgumentNode",
             "name": "discriminator",
             "type": {
@@ -875,10 +929,9 @@
     ],
     "kind": "programNode",
     "name": "cryptoPrimitives",
-    "pdas": [],
     "publicKey": "EgJAPMy5V2j442dTGFRqT5ZtPCWtg6BEbEo2QzkExYyw",
     "version": "0.0.1"
   },
   "standard": "codama",
-  "version": "1.0.0"
+  "version": "1.8.0"
 }
