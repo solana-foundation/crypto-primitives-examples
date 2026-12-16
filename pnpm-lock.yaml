@@ -12,6 +12,7 @@ overrides:
   glob@<14.0.6: '>=14.0.6'
   cross-spawn@>=7.0.0 <7.1.0: '>=7.1.0'
   ws@>=8.0.0 <8.23.0: '>=8.23.0'
+  semver@>=7.0.0 <7.8.6: '>=7.8.6'
 
 importers:
 
@@ -5062,11 +5063,6 @@ packages:
     resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
     hasBin: true
 
-  semver@7.8.5:
-    resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
-    engines: {node: '>=10'}
-    hasBin: true
-
   semver@7.8.6:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
@@ -5832,7 +5828,7 @@ snapshots:
       '@codama/visitors-core': 1.11.0
       '@solana/codecs-strings': 6.10.0(typescript@5.9.3)
       prettier: 3.9.10
-      semver: 7.8.5
+      semver: 7.8.6
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
       - typescript
@@ -8618,7 +8614,7 @@ snapshots:
       '@typescript-eslint/visitor-keys': 8.70.1
       debug: 4.4.3
       minimatch: 11.0.10
-      semver: 7.8.5
+      semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@5.9.3)
       typescript: 5.9.3
@@ -10891,8 +10887,6 @@ snapshots:
   scheduler@0.28.0: {}
 
   semver@6.3.2: {}
-
-  semver@7.8.5: {}
 
   semver@7.8.6: {}
 
