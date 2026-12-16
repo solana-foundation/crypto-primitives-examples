@@ -15,10 +15,12 @@ fn ballot_count(data: &[u8]) -> u16 {
 
 fn tally_account<'a>(
     program_id: &Address,
-    accounts: &'a [AccountView],
+    accounts: &'a mut [AccountView],
     instruction_data: &[u8],
-) -> Result<&'a AccountView, ProgramError> {
-    let account = accounts.first().ok_or(ProgramError::NotEnoughAccountKeys)?;
+) -> Result<&'a mut AccountView, ProgramError> {
+    let account = accounts
+        .first_mut()
+        .ok_or(ProgramError::NotEnoughAccountKeys)?;
     if !account.is_writable() || !account.owned_by(program_id) {
         return Err(CryptoPrimitivesProgramError::InvalidBallotAccount.into());
     }
@@ -33,7 +35,7 @@ fn tally_account<'a>(
 /// two ristretto255 additions. The account stores `[count: u16-le][tally: 64]`.
 pub fn process_ballot_tally_add(
     program_id: &Address,
-    accounts: &[AccountView],
+    accounts: &mut [AccountView],
     instruction_data: &[u8],
 ) -> ProgramResult {
     let account = tally_account(program_id, accounts, instruction_data)?;

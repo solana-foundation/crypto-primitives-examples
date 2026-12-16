@@ -20,10 +20,12 @@ fn signer_count(data: &[u8]) -> usize {
 /// or more big-endian G2 public keys (128 bytes each) appended to the account.
 pub fn process_multisig_add_signers(
     program_id: &Address,
-    accounts: &[AccountView],
+    accounts: &mut [AccountView],
     instruction_data: &[u8],
 ) -> ProgramResult {
-    let multisig = accounts.first().ok_or(ProgramError::NotEnoughAccountKeys)?;
+    let multisig = accounts
+        .first_mut()
+        .ok_or(ProgramError::NotEnoughAccountKeys)?;
     if !multisig.is_writable() || !multisig.owned_by(program_id) {
         return Err(CryptoPrimitivesProgramError::InvalidMultisigAccount.into());
     }
