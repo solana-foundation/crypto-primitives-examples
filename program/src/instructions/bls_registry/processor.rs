@@ -37,10 +37,12 @@ fn member_count(data: &[u8]) -> u16 {
 
 fn registry_account<'a>(
     program_id: &Address,
-    accounts: &'a [AccountView],
+    accounts: &'a mut [AccountView],
     instruction_data: &[u8],
-) -> Result<&'a AccountView, ProgramError> {
-    let account = accounts.first().ok_or(ProgramError::NotEnoughAccountKeys)?;
+) -> Result<&'a mut AccountView, ProgramError> {
+    let account = accounts
+        .first_mut()
+        .ok_or(ProgramError::NotEnoughAccountKeys)?;
     if !account.is_writable() || !account.owned_by(program_id) {
         return Err(CryptoPrimitivesProgramError::InvalidMultisigAccount.into());
     }
@@ -54,7 +56,7 @@ fn registry_account<'a>(
 /// via the G2 addition syscall. The account stores `[count: u16-le][aggregate]`.
 pub fn process_bls_registry_add(
     program_id: &Address,
-    accounts: &[AccountView],
+    accounts: &mut [AccountView],
     instruction_data: &[u8],
 ) -> ProgramResult {
     let account = registry_account(program_id, accounts, instruction_data)?;
@@ -87,7 +89,7 @@ pub fn process_bls_registry_add(
 /// G2 subtraction syscall (BLS12-381 has native subtraction).
 pub fn process_bls_registry_remove(
     program_id: &Address,
-    accounts: &[AccountView],
+    accounts: &mut [AccountView],
     instruction_data: &[u8],
 ) -> ProgramResult {
     let account = registry_account(program_id, accounts, instruction_data)?;
