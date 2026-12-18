@@ -37,7 +37,7 @@ importers:
         specifier: 6.0.1
         version: 6.0.1(@eslint/js@9.39.5)(@types/eslint@9.6.1)(@types/eslint__js@9.14.0)(eslint-plugin-jest@29.15.2(@typescript-eslint/eslint-plugin@8.70.1(@typescript-eslint/parser@8.70.1(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(jest@30.4.2(@types/node@25.9.13))(typescript@5.9.3))(eslint-plugin-react-hooks@7.1.1(eslint@9.39.5(jiti@2.7.0)))(eslint-plugin-simple-import-sort@12.1.1(eslint@9.39.5(jiti@2.7.0)))(eslint-plugin-sort-keys-fix@1.1.2)(eslint-plugin-typescript-sort-keys@3.3.0(@typescript-eslint/parser@8.70.1(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(globals@16.5.0)(jest@30.4.2(@types/node@25.9.13))(typescript-eslint@8.70.1(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(typescript@5.9.3)
       '@solana/kit':
-        specifier: ^8.5.0
+        specifier: ^8.6.0
         version: 8.6.0(typescript@5.9.3)
       '@solana/prettier-config-solana':
         specifier: ^0.0.7
@@ -97,7 +97,7 @@ importers:
         specifier: ^1.0.1
         version: 1.0.1(@base-ui/react@1.5.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(motion@12.40.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       '@solana/kit':
-        specifier: ^8.5.0
+        specifier: ^8.6.0
         version: 8.6.0(typescript@5.9.3)
       '@solana/zk-sdk':
         specifier: 0.4.2
