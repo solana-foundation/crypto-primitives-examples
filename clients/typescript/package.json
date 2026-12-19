@@ -19,6 +19,6 @@
     "build": "tsc"
   },
   "peerDependencies": {
-    "@solana/kit": ">=7.0.0"
+    "@solana/kit": ">=8.5.0"
   }
 }
