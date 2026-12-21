@@ -4,7 +4,7 @@
 
 import { renderVisitor as renderJavaScriptVisitor } from '@codama/renderers-js';
 import { renderVisitor as renderRustVisitor } from '@codama/renderers-rust';
-import { createFromJson } from 'codama';
+import { assertIsNode, bottomUpTransformerVisitor, createFromJson } from 'codama';
 import fs from 'fs';
 import path from 'path';
 
@@ -19,20 +19,35 @@ const typescriptClientsDir = path.join(projectRoot, 'clients', 'typescript');
 async function main() {
     const codama = createFromJson(idl);
 
+    // @codama/renderers-rust renders `instruction.accounts.length` unguarded in its CPI
+    // template, which yields `NaN` for instructions without accounts (omitted from the IDL).
+    codama.update(
+        bottomUpTransformerVisitor([
+            {
+                select: '[instructionNode]',
+                transform: node => {
+                    assertIsNode(node, 'instructionNode');
+                    return node.accounts ? node : { ...node, accounts: [] };
+                },
+            },
+        ]),
+    );
+
     const configPreserver = preserveConfigFiles(typescriptClientsDir, rustClientsDir);
 
     codama.accept(
-        renderRustVisitor(path.join(rustClientsDir, 'src', 'generated'), {
-            crateFolder: rustClientsDir,
+        renderRustVisitor(rustClientsDir, {
             deleteFolderBeforeRendering: true,
             formatCode: true,
         }),
     );
 
     await codama.accept(
-        renderJavaScriptVisitor(path.join(typescriptClientsDir, 'src', 'generated'), {
+        renderJavaScriptVisitor(typescriptClientsDir, {
             deleteFolderBeforeRendering: true,
             formatCode: true,
+            kitImportStrategy: 'rootOnly',
+            syncPackageJson: false,
         }),
     );
 

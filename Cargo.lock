@@ -1462,6 +1462,7 @@ dependencies = [
  "solana-instruction 4.0.0",
  "solana-program-error",
  "solana-pubkey 4.4.0",
+ "spl-collections",
  "thiserror 2.0.21",
 ]
 
@@ -6219,6 +6220,15 @@ checksum = "7ef958a98b9d5da290cfc78946e9f3e61e1e62a18db0d92cac0b83cc161491a9"
 dependencies = [
  "base64ct",
  "der 0.8.3",
+]
+
+[[package]]
+name = "spl-collections"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c92cbf30dd74a1aaedc93d1c4f8c08ed8b520103d27cdd8e646606a253839c86"
+dependencies = [
+ "borsh",
 ]
 
 [[package]]
