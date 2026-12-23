@@ -19,7 +19,7 @@
     "@solana/connector": "^0.3.0",
     "@solana/crypto-primitives-client": "workspace:*",
     "@solana/design-system": "^1.0.1",
-    "@solana/kit": "^8.6.0",
+    "@solana/kit": "^8.7.0",
     "@solana/zk-sdk": "0.4.2",
     "@tanstack/react-query": "^5.103.3",
     "@vercel/analytics": "^2.0.1",

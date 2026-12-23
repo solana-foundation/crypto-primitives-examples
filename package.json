@@ -20,7 +20,7 @@
         "@eslint/js": "^9.39.2",
         "@solana-program/system": "^0.16.0",
         "@solana/eslint-config-solana": "6.0.1",
-        "@solana/kit": "^8.6.0",
+        "@solana/kit": "^8.7.0",
         "@solana/prettier-config-solana": "^0.0.7",
         "@types/node": "^25.9.12",
         "codama": "^1.11.1",
