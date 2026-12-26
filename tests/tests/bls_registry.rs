@@ -34,7 +34,8 @@ const AGG_SIG_1_2: &str = "1870823f050cbd906d74f139410288ff206e2c0a75cd53ee606c3
 /// A program-owned registry account holding `count` members and the given
 /// aggregate key (empty aggregate = all-zero).
 fn registry_account(program_id: &Pubkey, count: u16, aggregate: Option<&str>) -> Account {
-    let mut account = Account::new(1_000_000_000, COUNT_PREFIX + G2_POINT, program_id);
+    let mut account =
+        Account::new_with_data(1_000_000_000, vec![0; COUNT_PREFIX + G2_POINT], program_id);
     account.data[..COUNT_PREFIX].copy_from_slice(&count.to_le_bytes());
     if let Some(aggregate) = aggregate {
         account.data[COUNT_PREFIX..].copy_from_slice(&from_hex(aggregate));

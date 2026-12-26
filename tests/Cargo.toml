@@ -8,10 +8,10 @@ publish = false
 workspace = true
 
 [dependencies]
-mollusk-svm = "0.16.3"
+mollusk-svm = "0.18.0"
 solana-pubkey = "4.4"
 
 [dev-dependencies]
-solana-account = "4.7"
+solana-account = "5.4.0"
 solana-instruction = "4.0"
 solana-program-error = "3.0.1"

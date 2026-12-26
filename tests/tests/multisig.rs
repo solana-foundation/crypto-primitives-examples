@@ -28,7 +28,7 @@ const AGG_SIG_FIRST_TWO: &str = "29da90779ff721fffa657af0a02eb50fcb18cc8176e4d63
 /// `members` already-registered pubkeys.
 fn multisig_account(program_id: &Pubkey, capacity: usize, members: &[&str]) -> Account {
     let space = COUNT_PREFIX + capacity * G2_POINT;
-    let mut account = Account::new(1_000_000_000, space, program_id);
+    let mut account = Account::new_with_data(1_000_000_000, vec![0; space], program_id);
     account.data[..COUNT_PREFIX].copy_from_slice(&(members.len() as u16).to_le_bytes());
     for (i, member) in members.iter().enumerate() {
         let start = COUNT_PREFIX + i * G2_POINT;
