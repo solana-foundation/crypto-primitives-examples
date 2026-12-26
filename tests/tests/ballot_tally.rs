@@ -25,7 +25,11 @@ const SUM_AB: &str = "44f53520926ec81fbd5a387845beb7df85a96a24ece18738bdcfa6a782
 /// A program-owned tally account holding `count` ballots and the given tally
 /// ciphertext (empty tally = all-zero).
 fn tally_account(program_id: &Pubkey, count: u16, tally: Option<&str>) -> Account {
-    let mut account = Account::new(1_000_000_000, COUNT_PREFIX + CIPHERTEXT, program_id);
+    let mut account = Account::new_with_data(
+        1_000_000_000,
+        vec![0; COUNT_PREFIX + CIPHERTEXT],
+        program_id,
+    );
     account.data[..COUNT_PREFIX].copy_from_slice(&count.to_le_bytes());
     if let Some(tally) = tally {
         account.data[COUNT_PREFIX..].copy_from_slice(&from_hex(tally));
