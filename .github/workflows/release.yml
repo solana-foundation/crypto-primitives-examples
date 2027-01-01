@@ -65,7 +65,7 @@ jobs:
 
       - id: prepare-squads-release
         name: Prepare Squads release buffers (devnet)
-        uses: solana-foundation/github-actions/prepare-squads-release@8212a4f3538d5394739ed89d9f381f04da5692af
+        uses: solana-foundation/github-actions/prepare-squads-release@9621c653fdb3e5265984d1d77e8eb15b57995898
         with:
           program: ${{ env.PROGRAM }}
           program-id: ${{ env.PROGRAM_ID }}
@@ -77,7 +77,7 @@ jobs:
 
       - id: export-squads-tx
         name: Export combined Squads transaction
-        uses: solana-foundation/squads-program-action@572754d0b2e582bfc6bf2339f15d6dd2b9588246 # v0.5.1
+        uses: solana-foundation/squads-program-action@197064c82b9c79603ce53655cbce7f095e4bd72f # v0.5.3
         with:
           rpc: ${{ env.RPC_URL }}
           program: ${{ env.PROGRAM_ID }}
